@@ -1,138 +1,799 @@
+
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8">
+<html lang="en">
+<head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>DOGS PAY</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
 <style>
-:root{--bg:#07080b;--card:#12141a;--card2:#191c24;--line:#242833;--gold:#F5B642;--gold2:#ff8a3d;--tx:#F2F5F9;--dim:#7d8896;--ok:#4ade80;--no:#f87171}
+:root{
+ --bg:#0b0d12;
+ --card:#151821;
+ --line:#272c38;
+ --gold:#f5b642;
+ --text:#f5f5f5;
+ --muted:#8b95a5;
+ --green:#4ade80;
+ --red:#f87171;
+}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:radial-gradient(900px 400px at 50% -100px,#2a1c08 0,transparent 70%),var(--bg);color:var(--tx);font:14px/1.4 system-ui,sans-serif;padding-bottom:84px}
-.w{max-width:480px;margin:0 auto;padding:16px;animation:in .25s ease}
-@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
-.av{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold2));display:grid;place-items:center;font-size:22px;color:#111;font-weight:800}
-h2{margin:6px 0 12px;font-size:20px}
-.c{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
-.hero{background:linear-gradient(135deg,#2b1d07,#1a1206 60%,#12141a);border-color:#4a3410;text-align:center;padding:22px 14px}
-.big{font-size:38px;font-weight:800;background:linear-gradient(90deg,var(--gold),var(--gold2));-webkit-background-clip:text;color:transparent}
-.dim{color:var(--dim);font-size:12px}
-button,.b{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#161006;border:0;border-radius:12px;padding:10px 16px;font-weight:700;font-size:13px;text-decoration:none;display:inline-block;cursor:pointer;transition:transform .12s}
-button:active,.b:active{transform:scale(.95)}
-button.g{background:var(--card2);color:var(--tx);border:1px solid var(--line)}
-button:disabled{opacity:.4}button.f{width:100%;padding:13px}
-input{width:100%;background:#0b0c10;border:1px solid var(--line);color:var(--tx);border-radius:12px;padding:11px;margin:4px 0 8px;font-size:14px;outline:0}
-input:focus{border-color:var(--gold)}
-.r{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.ic{width:38px;height:38px;border-radius:11px;background:var(--card2);display:grid;place-items:center;font-size:18px;flex:none}
-.pill{font-size:11px;padding:3px 9px;border-radius:99px;background:var(--card2)}
-.ok{color:var(--ok)}.no{color:var(--no)}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid .c{text-align:center;margin:0}
-.bar{height:6px;background:var(--card2);border-radius:9px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2))}
-nav{position:fixed;bottom:10px;left:10px;right:10px;max-width:460px;margin:auto;height:62px;background:rgba(18,20,26,.92);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:20px;display:flex;padding:4px}
-nav a{flex:1;display:flex;flex-direction:column;gap:2px;align-items:center;justify-content:center;color:var(--dim);font-weight:600;font-size:10px;text-decoration:none;border-radius:16px}
-nav a span{font-size:19px}nav a.on{color:var(--gold);background:var(--card2)}
-#t{position:fixed;top:14px;left:50%;transform:translate(-50%,-80px);background:var(--card2);border:1px solid var(--gold);padding:10px 18px;border-radius:12px;transition:.3s;z-index:9;max-width:90%}
-#t.s{transform:translate(-50%,0)}
-</style></head><body><div id="t"></div><div class="w" id="app"></div><nav id="nav"></nav>
+body{margin:0;background:var(--bg);color:var(--text);font:14px system-ui,sans-serif;padding-bottom:85px}
+.container{max-width:480px;margin:auto;padding:15px}
+.header{display:flex;align-items:center;gap:12px;margin:8px 0 20px}
+.logo{width:44px;height:44px;border-radius:14px;background:var(--gold);display:grid;place-items:center;font-size:23px;color:#111;font-weight:900}
+h2{font-size:19px;margin:12px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:15px;margin-bottom:12px}
+.hero{text-align:center;padding:25px 15px}
+.balance{font-size:35px;font-weight:800;color:var(--gold)}
+.muted{color:var(--muted);font-size:12px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button,.button{background:var(--gold);color:#17120a;border:0;padding:12px 15px;border-radius:11px;font-weight:700;font-size:13px;cursor:pointer;text-decoration:none;text-align:center}
+button.secondary{background:#222632;color:white;border:1px solid var(--line)}
+button.danger{background:#3b2025;color:#ff8d8d}
+button.full{width:100%}
+button:disabled{opacity:.45}
+input,textarea,select{width:100%;padding:12px;margin:5px 0 10px;background:#0c0e14;border:1px solid var(--line);color:white;border-radius:10px;font-size:14px}
+label{font-size:12px;color:var(--muted)}
+nav{position:fixed;bottom:9px;left:9px;right:9px;max-width:460px;margin:auto;height:64px;background:#151821;border:1px solid var(--line);border-radius:17px;display:flex;padding:5px;z-index:5}
+nav a{flex:1;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px;text-decoration:none;color:var(--muted);font-size:10px;border-radius:12px}
+nav a span{font-size:19px}
+nav a.active{background:#242936;color:var(--gold)}
+.status{padding:5px 9px;border-radius:20px;background:#222632;font-size:11px}
+.success{color:var(--green)}
+.error{color:var(--red)}
+.channel{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.channel:last-child{border:0}
+#toast{position:fixed;top:12px;left:50%;transform:translateX(-50%);background:#242936;padding:12px 18px;border-radius:12px;display:none;z-index:20;border:1px solid var(--line);max-width:90%;text-align:center}
+</style>
+</head>
+
+<body>
+
+<div id="toast"></div>
+<div class="container" id="app"></div>
+<nav id="nav"></nav>
+
 <script>
-/* ================= CONFIG (edit here) ================= */
-const CONFIG={
-  BOT_USERNAME:"dogs_pay_bot",   // your bot username
-  APP_SHORT:"app",               // mini app short name from BotFather
-  ADMIN_IDS:[],                  // Telegram numeric IDs allowed to open Admin
-  PT_ENDPOINT:"https://ptexchange-api.vercel.app/pay/jetton"  // PT Exchange payout endpoint
+
+/* =============== CONFIG =============== */
+
+const ADMIN_ID = "8243824380";
+
+const CONFIG = {
+ BOT_USERNAME:"dogpayybot",
+ APP_SHORT:"app",
+ PT_ENDPOINT:"https://ptexchange-api.vercel.app/pay/jetton"
 };
-/* ====================================================== */
-const tg=window.Telegram?.WebApp;tg?.ready();tg?.expand();
-const U=tg?.initDataUnsafe?.user||{id:"demo",first_name:"Demo"};
-const uid=String(U.id),K="dogspay_v2";
-const def={settings:{channels:["TGCRYPTOUPDATEZ","TGKYROUPDATES","TGCRYPTOUPDATEZZ"],daily:50,ref:100,min:500,apiKey:"",endpoint:CONFIG.PT_ENDPOINT,botToken:""},
- tasks:[{id:"t1",title:"Follow our channel",link:"https://t.me/TGCRYPTOUPDATEZ",reward:100}],users:{},withdrawals:[]};
-let DB;try{DB=JSON.parse(localStorage.getItem(K))||def}catch(e){DB=def}
-const save=()=>localStorage.setItem(K,JSON.stringify(DB));
-if(!DB.users[uid]){DB.users[uid]={bal:0,joined:false,wallet:"",done:[],refs:0,last:0,by:null,earned:0};
- const sp=tg?.initDataUnsafe?.start_param||"";
- if(sp.startsWith("ref_")&&sp.slice(4)!==uid)DB.users[uid].by=sp.slice(4);save()}
-const me=()=>DB.users[uid],$=s=>document.querySelector(s);
-const isAdmin=CONFIG.ADMIN_IDS.map(String).includes(uid)||uid==="demo";
-let tab="home";
-const tabs=[["home","🏠","Home"],["tasks","✅","Tasks"],["refer","👥","Refer"],["wallet","💰","Wallet"]];
-if(isAdmin)tabs.push(["admin","⚙️","Admin"]);
-function toast(m){const t=$("#t");t.textContent=m;t.className="s";clearTimeout(toast.h);toast.h=setTimeout(()=>t.className="",2500);tg?.HapticFeedback?.impactOccurred("light")}
-const go=t=>{tab=t;render()};
-const add=(a)=>{const u=me();u.bal+=a;u.earned+=a};
-const head=()=>`<div class="top"><div class="av">${(U.first_name||"D")[0]}</div><div><b>${U.first_name||"User"}</b><div class="dim">ID ${uid}</div></div></div>`;
-/* ---------- join gate ---------- */
-async function verify(){
-  const s=DB.settings;let ok=true;
-  if(s.botToken)for(const ch of s.channels){
-    try{const r=await fetch(`https://api.telegram.org/bot${s.botToken}/getChatMember?chat_id=@${ch}&user_id=${uid}`).then(r=>r.json());
-      if(!r.ok||["left","kicked"].includes(r.result.status)){ok=false;break}}catch(e){ok=false;break}}
-  if(!ok)return toast("Join all channels first");
-  const u=me();u.joined=true;
-  if(u.by&&DB.users[u.by]&&!u.credited){DB.users[u.by].bal+=+s.ref;DB.users[u.by].refs++;u.credited=true}
-  save();render();toast("Welcome! 🎉")}
-const gate=()=>`<div style="text-align:center;margin:20px 0"><div style="font-size:54px">🐶</div><h2>DOGS PAY</h2><div class="dim">Join our channels to start earning</div></div>
- <div class="c">${DB.settings.channels.map(c=>`<div class="r" style="padding:8px 0"><div class="r"><div class="ic">📢</div><b>@${c}</b></div><a class="b" href="https://t.me/${c}" target="_blank">Join</a></div>`).join("")}</div>
- <button class="f" onclick="verify()">✅ I've joined, continue</button>`;
-/* ---------- screens ---------- */
-function home(){const u=me(),d=Date.now()-u.last>864e5,done=u.done.length,tot=Math.max(DB.tasks.length,1);
- return head()+`<div class="c hero"><div class="dim">Your balance</div><div class="big">${u.bal.toLocaleString()}</div><div class="dim">DOGS</div></div>
- <div class="grid" style="margin-bottom:12px"><div class="c"><div class="dim">Total earned</div><b>${u.earned}</b></div><div class="c"><div class="dim">Friends</div><b>${u.refs}</b></div></div>
- <div class="c"><div class="r"><div class="r"><div class="ic">🎁</div><div><b>Daily bonus</b><div class="dim">+${DB.settings.daily} DOGS every 24h</div></div></div>
- <button ${d?"":"disabled"} onclick="daily()">${d?"Claim":"Claimed"}</button></div></div>
- <div class="c"><div class="r"><b>Tasks progress</b><span class="pill">${done}/${DB.tasks.length}</span></div><div class="bar"><i style="width:${done/tot*100}%"></i></div></div>`}
-function daily(){add(+DB.settings.daily);me().last=Date.now();save();render();toast("+"+DB.settings.daily+" DOGS 🎁")}
-function tasks(){const u=me();
- return `<h2>Tasks</h2>`+(DB.tasks.map(t=>{const d=u.done.includes(t.id);
- return `<div class="c r"><div class="r"><div class="ic">${d?"✅":"🎯"}</div><div><b>${t.title}</b><div class="dim">+${t.reward} DOGS</div></div></div>
- ${d?'<span class="ok">Done</span>':`<button onclick="doTask('${t.id}')">Start</button>`}</div>`}).join("")||`<div class="c dim">No tasks yet.</div>`)}
-function doTask(id){const t=DB.tasks.find(x=>x.id===id);
- tg?.openLink?tg.openLink(t.link):window.open(t.link,"_blank");toast("Reward arrives in a few seconds…");
- setTimeout(()=>{const u=me();if(!u.done.includes(id)){u.done.push(id);add(+t.reward);save();render();toast("+"+t.reward+" DOGS ✅")}},6000)}
-function refer(){const l=`https://t.me/${CONFIG.BOT_USERNAME}/${CONFIG.APP_SHORT}?startapp=ref_${uid}`;
- return `<h2>Refer & Earn</h2><div class="c hero"><div style="font-size:40px">👥</div><div class="big" style="font-size:28px">+${DB.settings.ref} DOGS</div><div class="dim">for every friend who joins</div></div>
- <div class="c"><input readonly value="${l}"><div class="grid"><button onclick="navigator.clipboard.writeText('${l}');toast('Link copied')">Copy link</button>
- <button class="g" onclick="tg?.openTelegramLink('https://t.me/share/url?url='+encodeURIComponent('${l}'))">Share</button></div>
- <p class="dim">Friends invited: <b style="color:var(--tx)">${me().refs}</b></p></div>`}
-function wallet(){const u=me(),min=DB.settings.min,mine=DB.withdrawals.filter(w=>w.uid===uid).slice(-5).reverse();
- return `<h2>Wallet</h2><div class="c hero"><div class="dim">Available</div><div class="big">${u.bal.toLocaleString()}</div><div class="dim">DOGS · min withdraw ${min}</div></div>
- <div class="c"><label class="dim">Your wallet address</label><input id="wk" value="${u.wallet}" placeholder="Paste wallet address">
- <button class="g f" onclick="setW()">Save wallet</button></div>
- <div class="c"><label class="dim">Amount</label><input id="am" type="number" placeholder="Min ${min}">
- <button class="f" id="wb" onclick="withdraw()">Withdraw via PT Exchange</button></div>
- ${mine.length?`<h2 style="font-size:16px">History</h2>`:""}${mine.map(w=>`<div class="c r"><b>${w.amount} DOGS</b><span class="pill ${w.status==="paid"?"ok":"no"}">${w.status}</span></div>`).join("")}`}
-function setW(){me().wallet=$("#wk").value.trim();save();toast("Wallet saved ✅")}
-async function withdraw(){const u=me(),a=+$("#am").value,s=DB.settings;
- if(!u.wallet)return toast("Save your wallet first");
- if(!(a>=s.min)||a>u.bal)return toast("Invalid amount");
- $("#wb").disabled=true;u.bal-=a;const w={id:Date.now(),uid,amount:a,wallet:u.wallet,status:"pending"};DB.withdrawals.push(w);save();
- try{ /* PT Exchange payout. ADJUST body to the PT Exchange docs */
-  const r=await fetch(s.endpoint||CONFIG.PT_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({api_key:s.apiKey,wallet:u.wallet,amount:a,user_id:uid})}).then(r=>r.json());
-  w.status=(r.ok||r.success||r.status==="success")?"paid":"failed"}catch(e){w.status="failed"}
- if(w.status==="failed")u.bal+=a;save();render();toast(w.status==="paid"?"Paid ✅":"Failed, refunded")}
-function admin(){const s=DB.settings;
- return `<h2>Admin</h2><div class="c"><b>Settings</b>
- <label class="dim">Channels (comma, no @)</label><input id="a1" value="${s.channels.join(",")}">
- <label class="dim">Daily · Referral · Min withdraw</label><div class="r"><input id="a2" value="${s.daily}"><input id="a3" value="${s.ref}"><input id="a4" value="${s.min}"></div>
- <label class="dim">PT Exchange API key</label><input id="a5" value="${s.apiKey}">
- <label class="dim">PT Exchange endpoint</label><input id="a6" value="${s.endpoint}">
- <label class="dim">Bot token (join check)</label><input id="a7" value="${s.botToken}">
- <button class="f" onclick="saveS()">Save settings</button></div>
- <div class="c"><b>Add task</b><input id="t1" placeholder="Title"><input id="t2" placeholder="https://link"><input id="t3" type="number" placeholder="Reward">
- <button class="f" onclick="addT()">Add task</button>
- ${DB.tasks.map(t=>`<div class="r" style="margin-top:10px"><span>${t.title} <span class="dim">+${t.reward}</span></span><button class="g" onclick="delT('${t.id}')">✕</button></div>`).join("")}</div>
- <div class="grid"><div class="c"><div class="dim">Users</div><b>${Object.keys(DB.users).length}</b></div><div class="c"><div class="dim">Withdrawals</div><b>${DB.withdrawals.length}</b></div></div>`}
-function saveS(){const s=DB.settings;s.channels=$("#a1").value.split(",").map(x=>x.trim().replace("@","")).filter(Boolean);
- s.daily=+$("#a2").value;s.ref=+$("#a3").value;s.min=+$("#a4").value;s.apiKey=$("#a5").value.trim();s.endpoint=$("#a6").value.trim();s.botToken=$("#a7").value.trim();save();toast("Saved ✅")}
-function addT(){const t=$("#t1").value.trim(),l=$("#t2").value.trim(),r=+$("#t3").value;if(!t||!l||!r)return toast("Fill all fields");
- DB.tasks.push({id:"t"+Date.now(),title:t,link:l,reward:r});save();render()}
-function delT(id){DB.tasks=DB.tasks.filter(t=>t.id!==id);save();render()}
+
+const DEFAULT_CHANNELS=[
+ "TGCRYPTOUPDATEZ",
+ "TGKYROUPDATES",
+ "TGCRYPTOUPDATEZZ"
+];
+
+/* ====================================== */
+
+const tg=window.Telegram?.WebApp;
+tg?.ready();
+tg?.expand();
+
+const telegramUser=tg?.initDataUnsafe?.user;
+const UID=String(telegramUser?.id||"demo");
+const FIRST=telegramUser?.first_name||"User";
+const ADMIN=UID===ADMIN_ID;
+
+const STORAGE="dogspay_v3";
+
+const defaults={
+ settings:{
+  channels:DEFAULT_CHANNELS,
+  daily:50,
+  ref:100,
+  min:500,
+  apiKey:"",
+  endpoint:CONFIG.PT_ENDPOINT,
+  botToken:""
+ },
+ tasks:[],
+ users:{},
+ withdrawals:[]
+};
+
+let DB;
+
+try{
+ DB=JSON.parse(localStorage.getItem(STORAGE))||defaults;
+}catch(e){
+ DB=defaults;
+}
+
+DB.settings=DB.settings||defaults.settings;
+DB.tasks=DB.tasks||[];
+DB.users=DB.users||{};
+DB.withdrawals=DB.withdrawals||[];
+
+if(!DB.users[UID]){
+ DB.users[UID]={
+  bal:0,
+  joined:false,
+  wallet:"",
+  done:[],
+  refs:0,
+  last:0,
+  by:null,
+  earned:0,
+  credited:false
+ };
+
+ const start=tg?.initDataUnsafe?.start_param||"";
+
+ if(start.startsWith("ref_")&&start.slice(4)!==UID){
+  DB.users[UID].by=start.slice(4);
+ }
+
+ save();
+}
+
+const me=()=>DB.users[UID];
+
+function save(){
+ localStorage.setItem(STORAGE,JSON.stringify(DB));
+}
+
+function toast(message){
+ const el=document.getElementById("toast");
+ el.innerText=message;
+ el.style.display="block";
+ setTimeout(()=>el.style.display="none",2500);
+}
+
+let current="home";
+
+const tabs=[
+ ["home","🏠","Home"],
+ ["tasks","🎯","Tasks"],
+ ["refer","👥","Refer"],
+ ["wallet","💰","Wallet"]
+];
+
+if(ADMIN)tabs.push(["admin","⚙️","Admin"]);
+
+function addBalance(amount){
+ me().bal+=Number(amount);
+ me().earned+=Number(amount);
+ save();
+}
+
+function header(){
+ return `
+ <div class="header">
+  <div class="logo">🐶</div>
+  <div>
+   <b>DOGS PAY</b>
+   <div class="muted">Welcome, ${FIRST}</div>
+  </div>
+ </div>`;
+}
+
+/* =============== FORCE JOIN =============== */
+
+async function verifyJoin(){
+
+ const settings=DB.settings;
+
+ if(!settings.botToken){
+  toast("Admin needs to configure verification first");
+  return;
+ }
+
+ for(const channel of settings.channels){
+
+  try{
+
+   const response=await fetch(
+    `https://api.telegram.org/bot${settings.botToken}/getChatMember?chat_id=@${channel}&user_id=${UID}`
+   );
+
+   const result=await response.json();
+
+   if(!result.ok){
+    toast("Unable to verify @"+channel);
+    return;
+   }
+
+   const status=result.result.status;
+
+   if(status==="left"||status==="kicked"){
+    toast("Please join all channels first");
+    return;
+   }
+
+  }catch(error){
+   toast("Verification error. Try again.");
+   return;
+  }
+ }
+
+ me().joined=true;
+
+ if(me().by && DB.users[me().by] && !me().credited){
+
+  DB.users[me().by].bal+=Number(DB.settings.ref);
+  DB.users[me().by].earned+=Number(DB.settings.ref);
+  DB.users[me().by].refs++;
+
+  me().credited=true;
+ }
+
+ save();
+ render();
+ toast("Membership verified!");
+}
+
+function joinScreen(){
+
+ return `
+ ${header()}
+
+ <div class="card" style="text-align:center;padding:25px">
+  <div style="font-size:45px">🐶</div>
+  <h2>Join our channels</h2>
+  <p class="muted">
+   Join all the channels below to unlock DOGS PAY.
+  </p>
+ </div>
+
+ <div class="card">
+
+ ${DB.settings.channels.map(channel=>`
+  <div class="channel">
+   <div>
+    <b>📢 @${channel}</b>
+   </div>
+   <button onclick="openChannel('${channel}')">
+    Join
+   </button>
+  </div>
+ `).join("")}
+
+ </div>
+
+ <button class="full" onclick="verifyJoin()">
+ I've Joined — Verify
+ </button>
+ `;
+}
+
+function openChannel(channel){
+ if(tg?.openTelegramLink){
+  tg.openTelegramLink("https://t.me/"+channel);
+ }else{
+  window.open("https://t.me/"+channel,"_blank");
+ }
+}
+
+/* =============== HOME =============== */
+
+function home(){
+
+ const u=me();
+ const available=Date.now()-u.last>=86400000;
+
+ return `
+ ${header()}
+
+ <div class="card hero">
+  <div class="muted">Available balance</div>
+  <div class="balance">${u.bal.toLocaleString()}</div>
+  <div class="muted">DOGS</div>
+ </div>
+
+ <div class="grid">
+  <div class="card" style="text-align:center">
+   <div class="muted">Total earned</div>
+   <b>${u.earned.toLocaleString()} DOGS</b>
+  </div>
+
+  <div class="card" style="text-align:center">
+   <div class="muted">Referrals</div>
+   <b>${u.refs}</b>
+  </div>
+ </div>
+
+ <div class="card">
+  <div class="row">
+   <div>
+    <b>🎁 Daily bonus</b>
+    <div class="muted">Claim ${DB.settings.daily} DOGS every 24 hours</div>
+   </div>
+
+   <button ${available?"":"disabled"} onclick="claimDaily()">
+    ${available?"Claim":"Claimed"}
+   </button>
+  </div>
+ </div>
+
+ <div class="card">
+  <div class="row">
+   <b>🎯 Available tasks</b>
+   <button class="secondary" onclick="go('tasks')">View</button>
+  </div>
+  <div class="muted">${u.done.length}/${DB.tasks.length} completed</div>
+ </div>
+ `;
+}
+
+function claimDaily(){
+
+ if(Date.now()-me().last<86400000){
+  return toast("Come back tomorrow");
+ }
+
+ addBalance(DB.settings.daily);
+ me().last=Date.now();
+
+ save();
+ render();
+ toast("Daily bonus claimed!");
+}
+
+/* =============== TASKS =============== */
+
+function tasks(){
+
+ return `
+ ${header()}
+ <h2>Tasks</h2>
+
+ ${DB.tasks.length?DB.tasks.map(task=>{
+
+  const completed=me().done.includes(task.id);
+
+  return `
+  <div class="card">
+   <div class="row">
+    <div>
+     <b>${task.title}</b>
+     <div class="muted">Reward: ${task.reward} DOGS</div>
+    </div>
+
+    <span class="status">
+     ${completed?"Completed":"Available"}
+    </span>
+   </div>
+
+   <div style="margin-top:12px">
+    ${completed?
+     `<span class="success">✓ Reward claimed</span>`:
+     `<button class="full" onclick="completeTask('${task.id}')">
+       Open task
+      </button>`
+    }
+   </div>
+  </div>
+  `;
+
+ }).join(""):`<div class="card muted">No tasks available.</div>`}
+ `;
+}
+
+function completeTask(id){
+
+ const task=DB.tasks.find(t=>t.id===id);
+ if(!task)return;
+
+ if(me().done.includes(id)){
+  return toast("Already completed");
+ }
+
+ if(tg?.openLink){
+  tg.openLink(task.link);
+ }else{
+  window.open(task.link,"_blank");
+ }
+
+ toast("Please complete the task");
+
+ setTimeout(()=>{
+
+  if(me().done.includes(id))return;
+
+  me().done.push(id);
+  addBalance(task.reward);
+
+  save();
+  render();
+
+  toast("Task reward added!");
+
+ },8000);
+}
+
+/* =============== REFERRAL =============== */
+
+function refer(){
+
+ const link=
+ `https://t.me/${CONFIG.BOT_USERNAME}/${CONFIG.APP_SHORT}?startapp=ref_${UID}`;
+
+ return `
+ ${header()}
+ <h2>Refer & Earn</h2>
+
+ <div class="card hero">
+  <div style="font-size:35px">👥</div>
+  <div class="balance">+${DB.settings.ref}</div>
+  <div class="muted">DOGS for every invited friend</div>
+ </div>
+
+ <div class="card">
+  <label>Your referral link</label>
+  <input id="refLink" readonly value="${link}">
+
+  <div class="grid">
+   <button onclick="copyReferral()">Copy link</button>
+   <button class="secondary" onclick="shareReferral()">Share</button>
+  </div>
+
+  <p>Friends invited: <b>${me().refs}</b></p>
+ </div>
+ `;
+}
+
+function copyReferral(){
+ navigator.clipboard.writeText(
+  document.getElementById("refLink").value
+ );
+ toast("Copied!");
+}
+
+function shareReferral(){
+ const link=document.getElementById("refLink").value;
+ tg?.openTelegramLink(
+  "https://t.me/share/url?url="+encodeURIComponent(link)
+ );
+}
+
+/* =============== WALLET =============== */
+
+function wallet(){
+
+ const history=DB.withdrawals
+ .filter(w=>w.uid===UID)
+ .slice(-10)
+ .reverse();
+
+ return `
+ ${header()}
+ <h2>Wallet</h2>
+
+ <div class="card hero">
+  <div class="muted">Balance</div>
+  <div class="balance">${me().bal}</div>
+  <div class="muted">Minimum withdrawal: ${DB.settings.min} DOGS</div>
+ </div>
+
+ <div class="card">
+  <label>Wallet address</label>
+  <input id="walletInput"
+   value="${me().wallet}"
+   placeholder="Enter your wallet address">
+
+  <button class="secondary full" onclick="saveWallet()">
+   Save wallet
+  </button>
+ </div>
+
+ <div class="card">
+  <label>Withdrawal amount</label>
+  <input type="number" id="withdrawAmount"
+   placeholder="Enter amount">
+
+  <button class="full" onclick="withdraw()">
+   Withdraw
+  </button>
+ </div>
+
+ <h2>Withdrawal history</h2>
+
+ ${history.length?history.map(w=>`
+  <div class="card row">
+   <b>${w.amount} DOGS</b>
+   <span class="status">${w.status}</span>
+  </div>
+ `).join(""):`<div class="card muted">No withdrawals yet.</div>`}
+ `;
+}
+
+function saveWallet(){
+ me().wallet=document.getElementById("walletInput").value.trim();
+ save();
+ toast("Wallet saved");
+}
+
+async function withdraw(){
+
+ const amount=Number(document.getElementById("withdrawAmount").value);
+ const s=DB.settings;
+
+ if(!me().wallet)return toast("Save your wallet first");
+ if(amount<s.min)return toast("Minimum withdrawal is "+s.min);
+ if(amount>me().bal)return toast("Insufficient balance");
+
+ me().bal-=amount;
+
+ const record={
+  id:Date.now(),
+  uid:UID,
+  amount,
+  wallet:me().wallet,
+  status:"pending"
+ };
+
+ DB.withdrawals.push(record);
+ save();
+ render();
+
+ try{
+
+  const response=await fetch(s.endpoint,{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({
+    api_key:s.apiKey,
+    wallet:me().wallet,
+    amount:amount,
+    user_id:UID
+   })
+  });
+
+  const result=await response.json();
+
+  if(result.ok||result.success||result.status==="success"){
+   record.status="paid";
+  }else{
+   record.status="failed";
+   me().bal+=amount;
+  }
+
+ }catch(error){
+
+  record.status="failed";
+  me().bal+=amount;
+ }
+
+ save();
+ render();
+
+ toast(record.status==="paid"?"Payment successful":"Failed — refunded");
+}
+
+/* =============== ADMIN =============== */
+
+function admin(){
+
+ if(!ADMIN)return "Unauthorized";
+
+ const s=DB.settings;
+
+ return `
+ ${header()}
+ <h2>Admin Panel</h2>
+
+ <div class="grid">
+  <div class="card">
+   <div class="muted">Users</div>
+   <b>${Object.keys(DB.users).length}</b>
+  </div>
+
+  <div class="card">
+   <div class="muted">Withdrawals</div>
+   <b>${DB.withdrawals.length}</b>
+  </div>
+ </div>
+
+ <div class="card">
+  <h3>General settings</h3>
+
+  <label>Force join channels (without @, comma separated)</label>
+  <input id="channels" value="${s.channels.join(",")}">
+
+  <label>Daily reward</label>
+  <input type="number" id="daily" value="${s.daily}">
+
+  <label>Referral reward</label>
+  <input type="number" id="refReward" value="${s.ref}">
+
+  <label>Minimum withdrawal</label>
+  <input type="number" id="minimum" value="${s.min}">
+
+  <label>PT Exchange API key</label>
+  <input id="apiKey" value="${s.apiKey}">
+
+  <label>PT Exchange endpoint</label>
+  <input id="endpoint" value="${s.endpoint}">
+
+  <label>Bot token for force-join verification</label>
+  <input id="botToken" value="${s.botToken}">
+
+  <button class="full" onclick="saveSettings()">Save settings</button>
+ </div>
+
+ <div class="card">
+  <h3>Add new task</h3>
+
+  <label>Task title</label>
+  <input id="taskTitle" placeholder="Task name">
+
+  <label>Task link</label>
+  <input id="taskLink" placeholder="https://t.me/...">
+
+  <label>Reward</label>
+  <input id="taskReward" type="number" placeholder="Reward">
+
+  <button class="full" onclick="addTask()">Add task</button>
+ </div>
+
+ <div class="card">
+  <h3>Manage tasks</h3>
+
+  ${DB.tasks.map(t=>`
+   <div class="row" style="margin-bottom:10px">
+    <div>
+     <b>${t.title}</b>
+     <div class="muted">${t.reward} DOGS</div>
+    </div>
+    <button class="danger" onclick="deleteTask('${t.id}')">Delete</button>
+   </div>
+  `).join("")||`<div class="muted">No tasks</div>`}
+ </div>
+
+ <div class="card">
+  <h3>Manage users</h3>
+
+  ${Object.keys(DB.users).map(id=>`
+   <div style="border-bottom:1px solid var(--line);padding:10px 0">
+    <div class="row">
+     <div>
+      <b>User ${id}</b>
+      <div class="muted">Balance: ${DB.users[id].bal}</div>
+     </div>
+    </div>
+
+    <div class="grid" style="margin-top:8px">
+     <button class="secondary" onclick="adjustBalance('${id}',100)">+100</button>
+     <button class="secondary" onclick="adjustBalance('${id}',-100)">-100</button>
+    </div>
+   </div>
+  `).join("")}
+ </div>
+
+ <div class="card">
+  <h3>Withdrawals</h3>
+
+  ${DB.withdrawals.slice().reverse().map(w=>`
+   <div style="border-bottom:1px solid var(--line);padding:12px 0">
+    <b>${w.amount} DOGS</b>
+    <div class="muted">User: ${w.uid}</div>
+    <div class="muted">${w.wallet}</div>
+    <div>Status: ${w.status}</div>
+   </div>
+  `).join("")||`<div class="muted">No withdrawals</div>`}
+ </div>
+
+ <button class="danger full" onclick="resetLocal()">Reset local data</button>
+ `;
+}
+
+function saveSettings(){
+
+ const s=DB.settings;
+
+ s.channels=document.getElementById("channels").value
+ .split(",").map(x=>x.trim().replace("@","")).filter(Boolean);
+
+ s.daily=Number(document.getElementById("daily").value);
+ s.ref=Number(document.getElementById("refReward").value);
+ s.min=Number(document.getElementById("minimum").value);
+ s.apiKey=document.getElementById("apiKey").value.trim();
+ s.endpoint=document.getElementById("endpoint").value.trim();
+ s.botToken=document.getElementById("botToken").value.trim();
+
+ save();
+ toast("Settings saved");
+}
+
+function addTask(){
+
+ const title=document.getElementById("taskTitle").value.trim();
+ const link=document.getElementById("taskLink").value.trim();
+ const reward=Number(document.getElementById("taskReward").value);
+
+ if(!title||!link||reward<=0){
+  return toast("Fill all fields");
+ }
+
+ DB.tasks.push({
+  id:"task_"+Date.now(),
+  title,
+  link,
+  reward
+ });
+
+ save();
+ render();
+ toast("Task added");
+}
+
+function deleteTask(id){
+
+ DB.tasks=DB.tasks.filter(t=>t.id!==id);
+ save();
+ render();
+}
+
+function adjustBalance(id,amount){
+
+ if(!DB.users[id])return;
+
+ DB.users[id].bal+=amount;
+ save();
+ render();
+ toast("Balance updated");
+}
+
+function resetLocal(){
+
+ if(!confirm("Reset all DOGS PAY data on this device?"))return;
+
+ localStorage.removeItem(STORAGE);
+ location.reload();
+}
+
+/* =============== NAVIGATION =============== */
+
+function go(tab){
+ current=tab;
+ render();
+}
+
 function render(){
- $("#nav").innerHTML=tabs.map(([k,i,n])=>`<a href="#" class="${tab===k?"on":""}" onclick="go('${k}');return false"><span>${i}</span>${n}</a>`).join("");
- const v={home,tasks,refer,wallet,admin};
- $("#app").innerHTML=(!me().joined&&tab!=="admin")?gate():v[tab]();
- $("#nav").style.display=(!me().joined&&tab!=="admin")?"none":"flex"}
+
+ const nav=document.getElementById("nav");
+ const app=document.getElementById("app");
+
+ nav.innerHTML=tabs.map(([id,icon,name])=>`
+  <a href="#" class="${current===id?"active":""}"
+   onclick="go('${id}');return false">
+   <span>${icon}</span>${name}
+  </a>
+ `).join("");
+
+ if(!me().joined&&!ADMIN){
+
+  app.innerHTML=joinScreen();
+  nav.style.display="none";
+  return;
+ }
+
+ nav.style.display="flex";
+
+ const screens={
+  home,
+  tasks,
+  refer,
+  wallet,
+  admin
+ };
+
+ app.innerHTML=screens[current]?screens[current]():"";
+}
+
 render();
-</script></body></html>
+
+</script>
+</body>
+</html>
