@@ -238,7 +238,7 @@ if(tg){tg.ready();tg.expand();}
 
 /* ===== CONFIG ===== */
 const ADMIN_ID="8243824380";
-const BOT_USERNAME="YOUR_BOT_USERNAME";
+const BOT_USERNAME="dogpayybot";
 const APP_SHORT_NAME="";
 const STORE="dogs_pay_full_v2";
 const DEF={
@@ -325,11 +325,11 @@ function doTask(id){
  const t=db.tasks.find(x=>x.id===id);if(!t||me.completed.includes(id))return;
  if(t.link)openLink(t.link);
  setTimeout(()=>{
-  if(!confirm("Completed this task?"))return;
+  if(me.completed.includes(id))return;
   me.completed.push(id);me.balance+=Number(t.reward);me.earned+=Number(t.reward);
   hist("Task: "+t.title,t.reward,"PAID");
   save();render();toast("+"+t.reward+" DOGS");
- },800);
+ },3000);
 }
 function bonusLeft(){return me.lastBonus===new Date().toISOString().slice(0,10)}
 function claimBonus(){
@@ -399,8 +399,11 @@ function addTask(){
  ["nTitle","nDesc","nLink","nReward"].forEach(i=>$(i).value="");
  save();render();toast("Task added");
 }
-function delTask(id){if(!isAdmin||!confirm("Delete task?"))return;db.tasks=db.tasks.filter(t=>t.id!==id);save();render()}
+function delTask(id){
+ if(!isAdmin)return;
+ db.tasks=db.tasks.filter(t=>t.id!==id);save();render();toast("Task deleted");
+}
 function editTask(id){
  if(!isAdmin)return;const t=db.tasks.find(x=>x.id===id);if(!t)return;
- const title=prompt("Title",t.title);if(title===null)return;
- const desc=prompt("Description",t.desc);if(desc===null)r
+ $("nTitle").value=t.title;$("nDesc").value=t.desc;$("nLink").value=t.link||"";$("nReward").value=t.reward;
+ db.tasks=db.tasks.fi
