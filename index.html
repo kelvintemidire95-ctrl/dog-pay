@@ -1,0 +1,600 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b19">
+<title>DOGS PAY</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:#090b19;--panel:#14172b;--purple:#8065ff;--gold:#ffca65;--text:#f7f7ff;--muted:#9298b5;--green:#55dfa0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;padding-bottom:90px}
+button,input,textarea{font:inherit}
+button{border:0;cursor:pointer}
+.app{max-width:520px;margin:auto;padding:18px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:21px}
+.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#a18aff,#5a3cda);display:grid;place-items:center;font-size:24px}
+.pill{background:#1b2038;color:var(--gold);padding:9px 12px;border-radius:20px;font-size:11px}
+.hero{background:linear-gradient(135deg,#30245f,#171a37 65%,#27204d);border:1px solid #6251a3;border-radius:23px;padding:22px;position:relative;overflow:hidden}
+.hero:after{content:"Ð";position:absolute;right:12px;top:0;font-size:140px;color:#ffffff0b;font-weight:900}
+.eyebrow{font-size:12px;color:#c4b9ff}
+.balance{font-size:36px;font-weight:900;margin:10px 0 4px}
+.balance small{font-size:14px;color:var(--gold)}
+.muted{color:var(--muted);font-size:12px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.btn{padding:13px 15px;border-radius:13px;background:var(--purple);color:white;font-weight:700}
+.btn.secondary{background:#ffffff16;border:1px solid #ffffff25}
+.btn.gold{background:var(--gold);color:#191323}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.section{margin-top:24px}
+.heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.heading h3{font-size:16px;margin:0}
+.card{background:var(--panel);border:1px solid #252943;border-radius:17px;padding:15px;margin-bottom:11px}
+.task{display:flex;align-items:center;gap:12px}
+.taskicon{width:43px;height:43px;flex-shrink:0;border-radius:13px;background:#282348;display:grid;place-items:center;font-size:20px}
+.taskinfo{flex:1;min-width:0}
+.taskinfo b{font-size:13px}
+.taskinfo p{font-size:11px;color:var(--muted);margin:5px 0}
+.reward{color:var(--gold);font-weight:bold;font-size:12px;margin-bottom:7px}
+.smallbtn{padding:9px 12px;border-radius:10px;background:#7258ed;color:white;font-size:11px;font-weight:bold}
+.smallbtn.done{background:#244b3d;color:var(--green)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:var(--panel);padding:15px;border-radius:15px;border:1px solid #252943}
+.stat strong{font-size:20px;display:block;margin-top:8px}
+.stat span{font-size:11px;color:var(--muted)}
+.field{width:100%;padding:13px;background:#0e1122;border:1px solid #303552;border-radius:12px;color:white;outline:none;margin:7px 0 13px}
+label{font-size:12px;color:#b6bad0}
+textarea.field{resize:vertical;min-height:70px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#101326f5;border-top:1px solid #282c46;display:flex;justify-content:center;z-index:10}
+.navinner{max-width:520px;width:100%;display:flex;justify-content:space-around;padding:10px 5px}
+.nav button{background:none;color:var(--muted);font-size:10px;display:grid;gap:5px;justify-items:center;padding:5px}
+.nav button span{font-size:20px}
+.nav button.active{color:#ad9cff}
+.page{display:none}.page.active{display:block}
+.notice{padding:12px;border-radius:12px;background:#25203d;color:#c8bcff;font-size:11px;line-height:1.5;margin-top:12px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+hr{border:0;border-top:1px solid #292d47;margin:14px 0}
+.empty{text-align:center;color:var(--muted);padding:25px;font-size:13px}
+.adminTag{color:var(--gold);font-size:10px}
+.toast{position:fixed;bottom:85px;left:50%;transform:translateX(-50%);background:#292d48;padding:12px 18px;border-radius:12px;font-size:12px;z-index:20;display:none;max-width:90%;text-align:center}
+</style>
+</head>
+<body>
+<div class="app">
+
+<header class="top">
+ <div class="brand"><div class="logo">Ð</div>DOGS PAY</div>
+ <div class="pill" id="userLabel">MEMBER</div>
+</header>
+
+<section id="home" class="page active">
+ <div class="hero">
+  <div class="eyebrow">YOUR DOGS PAY BALANCE</div>
+  <div class="balance"><span id="balance">0</span> <small>DOGS</small></div>
+  <div class="muted">Available demo balance</div>
+  <div class="actions">
+   <button class="btn gold" onclick="showPage('withdraw')">Withdraw</button>
+   <button class="btn secondary" onclick="showPage('tasks')">Earn DOGS</button>
+  </div>
+ </div>
+
+ <div class="section grid">
+  <div class="stat"><span>Completed tasks</span><strong id="completedCount">0</strong></div>
+  <div class="stat"><span>Referrals</span><strong id="refCount">0</strong></div>
+ </div>
+
+ <div class="section">
+  <div class="heading"><h3>Daily bonus</h3><span class="adminTag">DAILY REWARD</span></div>
+  <div class="card row">
+   <div><b>🎁 Daily check-in</b><p class="muted">Claim your daily DOGS reward</p></div>
+   <button class="smallbtn" id="bonusBtn" onclick="claimBonus()">Claim</button>
+  </div>
+ </div>
+
+ <div class="section">
+  <div class="heading"><h3>Community</h3></div>
+  <div class="card row">
+   <div><b>📢 Official channel</b><p class="muted">Join our Telegram community</p></div>
+   <button class="smallbtn" onclick="openLink('https://t.me/TGCRYPTOUPDATEZ')">Join ↗</button>
+  </div>
+ </div>
+</section>
+
+<section id="tasks" class="page">
+ <div class="heading"><h3>Earn DOGS</h3><span class="muted" id="taskTotal">0 tasks</span></div>
+ <div id="taskList"></div>
+</section>
+
+<section id="withdraw" class="page">
+ <div class="heading"><h3>Withdraw DOGS</h3></div>
+ <div class="card">
+  <div class="row"><span class="muted">Available balance</span><b><span id="withdrawBalance">0</span> DOGS</b></div>
+  <hr>
+  <label>Wallet address</label>
+  <input id="wallet" class="field" placeholder="Enter your wallet address">
+  <label>Withdrawal amount</label>
+  <input id="amount" class="field" type="number" placeholder="Enter amount">
+  <div class="muted" id="withdrawInfo"></div>
+  <button class="btn gold" style="width:100%;margin-top:15px" id="withdrawBtn" onclick="requestWithdrawal()">Submit withdrawal</button>
+  <div class="notice">Demo mode: withdrawals are simulated. No cryptocurrency is transferred and no real payment is made.</div>
+ </div>
+</section>
+
+<section id="referral" class="page">
+ <div class="heading"><h3>Referral program</h3></div>
+ <div class="card">
+  <div style="font-size:30px">👥</div>
+  <h3>Invite friends</h3>
+  <p class="muted">Share your referral link with friends.</p>
+  <div class="field" id="refLink" style="overflow-wrap:anywhere;font-size:11px"></div>
+  <button class="btn" style="width:100%" onclick="copyReferral()">Copy referral link</button>
+ </div>
+ <div class="grid">
+  <div class="stat"><span>Total referrals</span><strong id="referralsTotal">0</strong></div>
+  <div class="stat"><span>Referral reward</span><strong id="refReward">0</strong></div>
+ </div>
+</section>
+
+<section id="history" class="page">
+ <div class="heading"><h3>Transaction history</h3></div>
+ <div id="historyList"></div>
+</section>
+
+<section id="admin" class="page">
+ <div class="heading"><h3>Admin dashboard</h3><span class="adminTag">ADMIN</span></div>
+
+ <div class="grid">
+  <div class="stat"><span>Local users</span><strong id="adminUsers">1</strong></div>
+  <div class="stat"><span>Tasks</span><strong id="adminTasks">0</strong></div>
+ </div>
+
+ <div class="section card">
+  <h3>➕ Add a task</h3>
+  <label>Task title</label>
+  <input id="newTitle" class="field" placeholder="e.g. Join our Telegram channel">
+  <label>Task description</label>
+  <textarea id="newDesc" class="field" placeholder="Describe what users need to do"></textarea>
+  <label>Task link</label>
+  <input id="newLink" class="field" placeholder="https://t.me/yourchannel">
+  <label>DOGS reward</label>
+  <input id="newReward" class="field" type="number" placeholder="100">
+  <button class="btn gold" style="width:100%" onclick="addTask()">Add task</button>
+ </div>
+
+ <div class="section">
+  <div class="heading"><h3>Manage tasks</h3></div>
+  <div id="adminTaskList"></div>
+ </div>
+
+ <div class="section card">
+  <h3>⚙️ Withdrawal settings</h3>
+  <label>Minimum withdrawal</label>
+  <input id="minSetting" class="field" type="number">
+  <label>Maximum withdrawal</label>
+  <input id="maxSetting" class="field" type="number">
+  <label>Withdrawal fee</label>
+  <input id="feeSetting" class="field" type="number">
+  <label>Daily bonus reward</label>
+  <input id="bonusSetting" class="field" type="number">
+  <button class="btn" style="width:100%" onclick="saveSettings()">Save settings</button>
+ </div>
+
+ <div class="section card">
+  <h3>💰 Adjust demo balance</h3>
+  <label>Telegram user ID</label>
+  <input id="adjustUser" class="field" placeholder="Enter user ID">
+  <label>Amount (+ to add, - to deduct)</label>
+  <input id="adjustAmount" class="field" type="number" placeholder="e.g. 500">
+  <button class="btn" style="width:100%" onclick="adjustBalance()">Update balance</button>
+ </div>
+
+ <div class="section card">
+  <h3>📢 Announcement</h3>
+  <textarea id="announcement" class="field" placeholder="Write an announcement"></textarea>
+  <button class="btn" style="width:100%" onclick="sendAnnouncement()">Save announcement</button>
+  <p class="muted">Announcements are saved on this device. Static HTML cannot broadcast messages to Telegram users.</p>
+ </div>
+
+ <div class="notice">This static demo stores data in this browser only. The admin panel is not secure against someone inspecting or modifying the page.</div>
+</section>
+</div>
+
+<nav class="nav">
+ <div class="navinner">
+  <button class="active" data-page="home" onclick="showPage('home')"><span>⌂</span>Home</button>
+  <button data-page="tasks" onclick="showPage('tasks')"><span>✓</span>Tasks</button>
+  <button data-page="withdraw" onclick="showPage('withdraw')"><span>↗</span>Withdraw</button>
+  <button data-page="referral" onclick="showPage('referral')"><span>♧</span>Invite</button>
+  <button data-page="history" onclick="showPage('history')"><span>▤</span>History</button>
+  <button data-page="admin" id="adminNav" style="display:none" onclick="showPage('admin')"><span>⚙</span>Admin</button>
+ </div>
+</nav>
+
+<div id="toast" class="toast"></div>
+
+<script>
+const tg=window.Telegram?.WebApp;
+tg?.ready();
+tg?.expand();
+
+const ADMIN_ID="8243824380";
+const BOT_USERNAME="YOUR_BOT_USERNAME";
+const user=tg?.initDataUnsafe?.user||{};
+const uid=String(user.id||"demo-user");
+const isAdmin=uid===ADMIN_ID;
+const STORE="dogs_pay_static_v2";
+
+let db;
+try{db=JSON.parse(localStorage.getItem(STORE)||"null")}catch(e){db=null}
+
+if(!db||typeof db!=="object")db={
+ users:{},
+ tasks:[],
+ settings:{min:600,max:800,fee:0,bonus:50},
+ announcements:[],
+ withdrawals:[]
+};
+
+if(!db.users)db.users={};
+if(!db.tasks)db.tasks=[];
+if(!db.settings)db.settings={min:600,max:800,fee:0,bonus:50};
+if(!db.announcements)db.announcements=[];
+if(!db.withdrawals)db.withdrawals=[];
+
+if(!db.users[uid]){
+ db.users[uid]={balance:0,completed:[],lastBonus:"",referrals:0,history:[]};
+}
+
+let me=db.users[uid];
+if(!me.completed)me.completed=[];
+if(!me.history)me.history=[];
+
+function saveDB(){
+ try{localStorage.setItem(STORE,JSON.stringify(db))}
+ catch(e){toast("Storage is full or unavailable")}
+}
+
+function money(n){return Number(n||0).toLocaleString()}
+
+function toast(msg){
+ const el=document.getElementById("toast");
+ el.textContent=msg;
+ el.style.display="block";
+ clearTimeout(window.toastTimer);
+ window.toastTimer=setTimeout(()=>el.style.display="none",2600);
+}
+
+function openLink(url){
+ if(!url)return;
+ if(tg?.openLink)tg.openLink(url);
+ else window.open(url,"_blank");
+}
+
+function showPage(id){
+ if(id==="admin"&&!isAdmin){
+  toast("Admin access only");
+  return;
+ }
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelectorAll(".nav button").forEach(b=>{
+  b.classList.toggle("active",b.dataset.page===id);
+ });
+ render();
+}
+
+function refreshBalance(){
+ me=db.users[uid];
+ document.getElementById("balance").textContent=money(me.balance);
+ document.getElementById("withdrawBalance").textContent=money(me.balance);
+ document.getElementById("completedCount").textContent=me.completed.length;
+ document.getElementById("refCount").textContent=me.referrals||0;
+ document.getElementById("referralsTotal").textContent=me.referrals||0;
+ document.getElementById("refReward").textContent="0";
+ document.getElementById("userLabel").textContent=isAdmin?"ADMIN":"MEMBER";
+}
+
+function renderTasks(){
+ const list=document.getElementById("taskList");
+ document.getElementById("taskTotal").textContent=db.tasks.length+" tasks";
+
+ if(!db.tasks.length){
+  list.innerHTML='<div class="empty">No tasks available yet.</div>';
+  return;
+ }
+
+ list.innerHTML=db.tasks.map(t=>{
+  const done=me.completed.includes(t.id);
+  return `<div class="card task">
+   <div class="taskicon">🎯</div>
+   <div class="taskinfo">
+    <b>${esc(t.title)}</b>
+    <p>${esc(t.desc)}</p>
+    <div class="reward">+${money(t.reward)} DOGS</div>
+   </div>
+   <button class="smallbtn ${done?'done':''}" onclick="completeTask('${t.id}')" ${done?'disabled':''}>${done?'Claimed':'Open'}</button>
+  </div>`;
+ }).join("");
+}
+
+function completeTask(id){
+ const t=db.tasks.find(x=>x.id===id);
+ if(!t||me.completed.includes(id))return;
+
+ if(t.link)openLink(t.link);
+
+ if(!confirm("Have you completed this task? This static demo cannot verify Telegram membership."))return;
+
+ me.completed.push(id);
+ me.balance+=Number(t.reward);
+ addHistory("Task reward",t.reward,"SIMULATED");
+ saveDB();
+ render();
+ toast("Demo reward added!");
+}
+
+function addTask(){
+ if(!isAdmin)return;
+
+ const title=document.getElementById("newTitle").value.trim();
+ const desc=document.getElementById("newDesc").value.trim();
+ const link=document.getElementById("newLink").value.trim();
+ const reward=Number(document.getElementById("newReward").value);
+
+ if(!title||!desc||!reward||reward<1){
+  toast("Enter a title, description and valid reward");
+  return;
+ }
+
+ db.tasks.push({
+  id:"task_"+Date.now(),
+  title,desc,link,reward
+ });
+
+ ["newTitle","newDesc","newLink","newReward"].forEach(x=>{
+  document.getElementById(x).value="";
+ });
+
+ saveDB();
+ render();
+ toast("Task added!");
+}
+
+function deleteTask(id){
+ if(!isAdmin)return;
+ if(!confirm("Delete this task?"))return;
+
+ db.tasks=db.tasks.filter(t=>t.id!==id);
+ saveDB();
+ render();
+ toast("Task deleted");
+}
+
+function editTask(id){
+ if(!isAdmin)return;
+ const t=db.tasks.find(x=>x.id===id);
+ if(!t)return;
+
+ const title=prompt("Task title",t.title);
+ if(title===null)return;
+
+ const desc=prompt("Task description",t.desc);
+ if(desc===null)return;
+
+ const link=prompt("Task link",t.link);
+ if(link===null)return;
+
+ const reward=Number(prompt("DOGS reward",t.reward));
+
+ if(!title.trim()||!reward||reward<1){
+  toast("Invalid task details");
+  return;
+ }
+
+ Object.assign(t,{title:title.trim(),desc,link,reward});
+ saveDB();
+ render();
+ toast("Task updated");
+}
+
+function renderAdminTasks(){
+ const el=document.getElementById("adminTaskList");
+ document.getElementById("adminTasks").textContent=db.tasks.length;
+ document.getElementById("adminUsers").textContent=Object.keys(db.users).length;
+
+ el.innerHTML=db.tasks.length?db.tasks.map(t=>`
+ <div class="card">
+  <div class="row">
+   <b>${esc(t.title)}</b>
+   <b class="reward">${money(t.reward)} DOGS</b>
+  </div>
+  <p class="muted">${esc(t.desc)}</p>
+  <div class="row">
+   <button class="smallbtn" onclick="editTask('${t.id}')">Edit</button>
+   <button class="smallbtn" style="background:#522631" onclick="deleteTask('${t.id}')">Delete</button>
+  </div>
+ </div>`).join(""):'<div class="empty">No tasks created yet.</div>';
+}
+
+function claimBonus(){
+ const today=new Date().toISOString().slice(0,10);
+
+ if(me.lastBonus===today){
+  toast("Daily bonus already claimed");
+  return;
+ }
+
+ const reward=Number(db.settings.bonus)||0;
+ me.balance+=reward;
+ me.lastBonus=today;
+ addHistory("Daily bonus",reward,"SIMULATED");
+
+ saveDB();
+ render();
+ toast("Daily demo bonus: +"+reward+" DOGS");
+}
+
+function saveSettings(){
+ if(!isAdmin)return;
+
+ const min=Number(document.getElementById("minSetting").value);
+ const max=Number(document.getElementById("maxSetting").value);
+ const fee=Number(document.getElementById("feeSetting").value);
+ const bonus=Number(document.getElementById("bonusSetting").value);
+
+ if(min<1||max<min||fee<0||bonus<0){
+  toast("Check your settings");
+  return;
+ }
+
+ db.settings={min,max,fee,bonus};
+ saveDB();
+ render();
+ toast("Settings saved");
+}
+
+function adjustBalance(){
+ if(!isAdmin)return;
+
+ const target=document.getElementById("adjustUser").value.trim();
+ const amount=Number(document.getElementById("adjustAmount").value);
+
+ if(!target||!Number.isFinite(amount)||amount===0){
+  toast("Enter a user ID and amount");
+  return;
+ }
+
+ if(!db.users[target]){
+  db.users[target]={balance:0,completed:[],lastBonus:"",referrals:0,history:[]};
+ }
+
+ if(db.users[target].balance+amount<0){
+  toast("Balance cannot be negative");
+  return;
+ }
+
+ db.users[target].balance+=amount;
+ if(target===uid)me=db.users[uid];
+
+ saveDB();
+ render();
+ toast("Demo balance updated");
+}
+
+function addHistory(type,amount,status){
+ if(!me.history)me.history=[];
+ me.history.unshift({
+  type,amount,status,
+  date:new Date().toLocaleString()
+ });
+}
+
+function requestWithdrawal(){
+ const wallet=document.getElementById("wallet").value.trim();
+ const amount=Number(document.getElementById("amount").value);
+ const s=db.settings;
+
+ if(!wallet){
+  toast("Enter your wallet address");
+  return;
+ }
+
+ if(!Number.isFinite(amount)||amount<s.min||amount>s.max){
+  toast("Amount must be between "+s.min+" and "+s.max);
+  return;
+ }
+
+ if(amount+s.fee>me.balance){
+  toast("Insufficient balance including fee");
+  return;
+ }
+
+ const btn=document.getElementById("withdrawBtn");
+ btn.disabled=true;
+ btn.textContent="Processing...";
+ toast("Your demo request is processing...");
+
+ setTimeout(()=>{
+  me.balance-=amount+s.fee;
+
+  const ref="DEMO-"+Date.now().toString().slice(-9);
+  const record={
+   id:ref,
+   user:uid,
+   wallet,
+   amount,
+   fee:s.fee,
+   status:"SIMULATED",
+   date:new Date().toLocaleString()
+  };
+
+  db.withdrawals.unshift(record);
+  addHistory("Simulated withdrawal",amount,"SIMULATED");
+  saveDB();
+  render();
+
+  alert(
+   "DOGS PAY - DEMO RECEIPT\n\n"+
+   "Reference: "+ref+"\n"+
+   "Amount: "+amount+" DOGS\n"+
+   "Fee: "+s.fee+" DOGS\n"+
+   "Wallet: "+wallet+"\n"+
+   "Status: SIMULATED\n\n"+
+   "No cryptocurrency was transferred."
+  );
+
+  btn.disabled=false;
+  btn.textContent="Submit withdrawal";
+  document.getElementById("amount").value="";
+ },5000);
+}
+
+function renderHistory(){
+ const el=document.getElementById("historyList");
+ const h=me.history||[];
+
+ el.innerHTML=h.length?h.map(x=>`
+  <div class="card row">
+   <div>
+    <b>${esc(x.type)}</b>
+    <p class="muted">${esc(x.date)}</p>
+   </div>
+   <div style="text-align:right">
+    <b>${money(x.amount)} DOGS</b>
+    <p class="muted">${esc(x.status)}</p>
+   </div>
+  </div>`).join(""):'<div class="empty">No transactions yet.</div>';
+}
+
+function copyReferral(){
+ const link=document.getElementById("refLink").textContent;
+
+ if(navigator.clipboard?.writeText){
+  navigator.clipboard.writeText(link)
+   .then(()=>toast("Referral link copied"))
+   .catch(()=>toast("Copy unavailable"));
+ }else{
+  toast("Copy unavailable");
+ }
+}
+
+function sendAnnouncement(){
+ if(!isAdmin)return;
+
+ const msg=document.getElementById("announcement").value.trim();
+ if(!msg){
+  toast("Write an announcement first");
+  return;
+ }
+
+ db.announcements.unshift({
+  message:msg,
+  date:new Date().toLocaleString()
+ });
+
+ saveDB();
+ document.getElementById("announcement").value="";
+ alert("Announcement saved 
